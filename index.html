@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Cutiee ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff719f;--rose:#ff477e;--cream:#fff3f5;--ink:#341b2b;--muted:#9b7183}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'DM Sans',sans-serif;background:#160d19;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 15%,#5d2348 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#402044 0,transparent 42%),linear-gradient(135deg,#160d19,#24101f 55%,#120e1c)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.14;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+button{font:inherit;cursor:pointer;border:0}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-50px;animation:rise linear forwards;opacity:.65}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;width:min(900px,92%);margin:auto;min-height:100vh;display:grid;place-items:center;padding:38px 0}
+.screen{display:none;width:100%;text-align:center;animation:appear .65s ease both}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.eyebrow{color:#ffb3ca;text-transform:uppercase;letter-spacing:4px;font-size:.72rem;font-weight:800}
+h1,h2,.script{font-family:'Playfair Display',serif}
+h1{font-size:clamp(2.7rem,8vw,5.5rem);line-height:1.05;margin:18px 0}
+h2{font-size:clamp(2rem,5vw,3.4rem);margin:12px 0}
+.script{font-style:italic;color:#ff9fbd}
+.sub{color:#e8c7d5;line-height:1.8;max-width:600px;margin:12px auto 28px;font-size:1.05rem}
+.panel{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid rgba(255,190,213,.27);box-shadow:0 24px 80px #0005,inset 0 1px #ffffff1c;backdrop-filter:blur(18px);border-radius:28px;padding:clamp(22px,5vw,42px);width:min(650px,100%);margin:25px auto}
+.btn{padding:14px 26px;border-radius:999px;font-weight:800;transition:.22s;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.primary{color:#42172d;background:linear-gradient(135deg,#ffc0d2,#ff6f9f);box-shadow:0 9px 28px #ff5d963d}
+.secondary{color:#ffe4ed;background:#ffffff12;border:1px solid #ffc0d255}
+.question{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.7rem);margin:10px 0 28px}
+.choice-area{height:90px;display:flex;align-items:center;justify-content:center;gap:18px;position:relative}
+#noBtn{position:relative;transition:left .16s ease,top .16s ease}
+#yesBtn{min-width:120px}
+.hint{font-size:.82rem;color:#d5a9bc;margin-top:12px}
+.progress{display:flex;justify-content:center;gap:8px;margin-bottom:25px}
+.progress span{height:5px;width:34px;border-radius:9px;background:#ffffff25}
+.progress span.on{background:#ff8fb1;box-shadow:0 0 12px #ff8fb1}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:430px;margin:22px auto}
+.heart-tile{aspect-ratio:1;border-radius:20px;background:#ffffff10;border:1px solid #ffc0d244;color:#ff9fbd;font-size:2.3rem;transition:.2s}
+.heart-tile:hover{transform:scale(1.06);background:#ff78a533}
+.heart-tile.found{background:#ff8fb126;border-color:#ff9fbd;transform:scale(.96)}
+.counter{color:#ffc1d3;font-weight:800}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px auto;max-width:560px}
+.note{min-height:130px;border-radius:18px;background:#fff0f4;color:#54253b;padding:18px;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.08rem;line-height:1.5;transition:.3s}
+.note small{font:700 .72rem 'DM Sans';letter-spacing:1px;color:#c05c80}
+.note.revealed{background:linear-gradient(140deg,#ffe2eb,#fff7f8);box-shadow:0 10px 30px #ff78a522}
+.letter{text-align:left;color:#ffe8ef;line-height:1.9;font-size:1.02rem}
+.letter p{margin:12px 0}
+.signature{font-family:'Playfair Display',serif;font-style:italic;font-size:1.8rem;color:#ff9fbd;text-align:right;margin-top:25px}
+.big-heart{font-size:4rem;filter:drop-shadow(0 0 22px #ff6e9c88);animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+@media(max-width:520px){.notes{grid-template-columns:1fr 1fr}.note{min-height:118px;padding:12px;font-size:.95rem}.choice-area{gap:10px}.btn{padding:13px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<main>
+  <section class="screen active" id="s1">
+    <div class="eyebrow">a little something from my heart</div>
+    <div class="big-heart">♡</div>
+    <h1>Hey, <span class="script">Cutiee</span>…</h1>
+    <p class="sub">I made a tiny world just for you. There are a few surprises inside, but first, I have one very important question.</p>
+    <div class="panel">
+      <div class="eyebrow">question no. 01</div>
+      <div class="question">Do you love me? 💗</div>
+      <div class="choice-area" id="choiceArea">
+        <button class="btn primary" id="yesBtn" onclick="sayYes()">YES, I DO 💞</button>
+        <button class="btn secondary" id="noBtn" type="button">NO 🙈</button>
+      </div>
+      <div class="hint" id="hint">Choose carefully… the little “No” is feeling shy 😌</div>
+    </div>
+  </section>
+
+  <section class="screen" id="sNote">
+    <div class="eyebrow">a tiny request</div>
+    <div class="big-heart">📱</div>
+    <div class="panel">
+      <div class="question" style="margin-bottom:10px">Mddm ji aavaaj kam krloo thodii phone ki 🙈</div>
+      <p class="hint" style="font-size:.95rem">Ab music baj sakta hai… sunne ke liye ready ho? 🎶</p>
+    </div>
+    <div class="actions"><button class="btn primary" onclick="go(3)">Okay ji, kar liya 🔉 →</button></div>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="progress"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+    <div class="eyebrow">level 1 · a tiny love game</div>
+    <h2>Catch the <span class="script">hearts</span> 💘</h2>
+    <p class="sub">Find all 5 hidden hearts. Each one comes with a little reason why you make my days special.</p>
+    <div class="panel">
+      <div class="counter" id="heartCount">Hearts found: 0 / 5</div>
+      <div class="game-grid" id="heartGrid"></div>
+      <p id="heartMessage" class="hint">Tap any heart-shaped mystery tile!</p>
+    </div>
+    <div class="actions"><button class="btn primary" id="heartNext" onclick="go(4)" style="display:none">Continue to your notes →</button></div>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+    <div class="eyebrow">level 2 · little love notes</div>
+    <h2>Open when you need a <span class="script">smile</span></h2>
+    <p class="sub">Tap each sealed note. I tucked a small reminder inside every one.</p>
+    <div class="notes" id="notes">
+      <button class="note" onclick="reveal(this,0)"><small>NOTE 01 · TAP TO OPEN</small>💌</button>
+      <button class="note" onclick="reveal(this,1)"><small>NOTE 02 · TAP TO OPEN</small>🌷</button>
+      <button class="note" onclick="reveal(this,2)"><small>NOTE 03 · TAP TO OPEN</small>✨</button>
+      <button class="note" onclick="reveal(this,3)"><small>NOTE 04 · TAP TO OPEN</small>🦋</button>
+    </div>
+    <p id="noteProgress" class="hint">0 of 4 notes opened</p>
+    <div class="actions"><button class="btn primary" id="letterNext" onclick="go(5)" style="display:none">One last thing… ♡</button></div>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+    <div class="big-heart">♥</div>
+    <div class="eyebrow">just from me to you</div>
+    <h2>My sweetest <span class="script">Cutiee,</span></h2>
+    <div class="panel letter">
+      <p>hnjii mddm ji kaisa lgaa ye personally aapke liye banayi h menne .</p>
+      <p>yrr tum bhot achi ho sch mai yrr bhot cute si or bachii si jab v mai tumhare se baat krta hu to mujhe bhot acha lgtaa hai .</p>
+      <p>Or bhyii dekho mujhe ptaa hai ki tumhe v lgta hogaa acha 😁 lekin achi to tum hi ho.....</p>
+      <p>ye website to khtm ho gyiii. lekin meraa pyaar kbhi khatam ni hone kaa or na hi tumhari taarif ... 💗</p>
+      <div class="signature">With lots of love,<br>Your person ♡</div>
+    </div>
+    <p class="sub">P.S. You just unlocked the secret achievement: <b>Owner of my favourite smile</b> 🏆</p>
+    <div class="actions">
+      <button class="btn primary" onclick="celebrate()">Send some hearts 💖</button>
+      <button class="btn secondary" onclick="restart()">Play again ↻</button>
+    </div>
+    <div id="finalMessage" class="hint"></div>
+  </section>
+</main>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(n){stopSong();screens.forEach((s,i)=>s.classList.toggle('active',i===n-1));window.scrollTo({top:0,behavior:'smooth'});if(n===3)initHeartGame();}
+function sayYes(){go(2);burst(35);}
+const noBtn=document.getElementById('noBtn'), area=document.getElementById('choiceArea');
+function dodge(e){
+  const a=area.getBoundingClientRect(), b=noBtn.getBoundingClientRect();
+  const maxX=Math.max(0,a.width-b.width), maxY=Math.max(0,a.height-b.height);
+  noBtn.style.position='absolute';
+  noBtn.style.left=Math.round(Math.random()*maxX)+'px';
+  noBtn.style.top=Math.round(Math.random()*maxY)+'px';
+  document.getElementById('hint').textContent=['Oops, too slow! 🙃','That button is playing hard to get!','Maybe the YES button is your destiny? 💗','Hehe… try catching it!'][Math.floor(Math.random()*4)];
+}
+noBtn.addEventListener('pointerenter',dodge);
+noBtn.addEventListener('touchstart',e=>{e.preventDefault();dodge();},{passive:false});
+noBtn.addEventListener('click',dodge);
+const reasons=['Your smile makes everything brighter.','You make even simple moments memorable.','Your kindness means more than you know.','You are wonderfully, unapologetically you.','I feel lucky to know you.'];
+let found=0;
+function initHeartGame(){
+ if(document.getElementById('heartGrid').children.length)return;
+ const grid=document.getElementById('heartGrid');
+ const order=[...reasons.keys()].sort(()=>Math.random()-.5);
+ order.forEach((idx,i)=>{const b=document.createElement('button');b.className='heart-tile';b.textContent='?';b.setAttribute('aria-label','Reveal a hidden heart');b.onclick=()=>{if(b.classList.contains('found'))return;b.classList.add('found');b.textContent='💗';b.title=reasons[idx];document.getElementById('heartMessage').textContent=reasons[idx];found++;document.getElementById('heartCount').textContent=`Hearts found: ${found} / 5`;burst(8);if(found===5){document.getElementById('heartMessage').textContent='You found every reason… and there are still a million more. ♡';document.getElementById('heartNext').style.display='inline-flex';}};grid.appendChild(b);});
+}
+const notes=['Jaane meriye - mai tera ha 🫂❤️','Hanji tera ha - tu karle yakeen 🥰💗','Mainu pyar ve - bas tere naal 🥰😘','Bas tere naal - wakhna kari 💝🥺'];
+let opened=new Set();
+const songs=[1,2,3,4].map(n=>[`song${n}.mp3`,`song${n}.mp3.mp3`,`song${n}_mp3.mp3`,`song${n}.MP3`]);
+let currentSong=null;
+function playSong(i,k=0){
+  if(currentSong){currentSong.pause();}
+  if(k>=songs[i].length){document.getElementById('noteProgress').textContent='Song file not found - check the file names';return;}
+  const a=new Audio(songs[i][k]);
+  currentSong=a;
+  a.addEventListener('error',()=>{if(currentSong===a)playSong(i,k+1);});
+  a.play().catch(err=>{if(err&&err.name==='NotAllowedError')console.log(err);});
+}
+function stopSong(){
+  if(currentSong){currentSong.pause();currentSong=null;}
+}
+function reveal(el,i){if(opened.has(i))return;opened.add(i);playSong(i);el.classList.add('revealed');el.innerHTML=notes[i];document.getElementById('noteProgress').textContent=`${opened.size} of 4 notes opened`;burst(6);if(opened.size===4)document.getElementById('letterNext').style.display='inline-flex';}
+function burst(count=18){for(let i=0;i<count;i++){const h=document.createElement('span');h.className='float';h.textContent=['💗','♡','💕','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(3+Math.random()*3)+'s';document.getElementById('hearts').appendChild(h);setTimeout(()=>h.remove(),6500);}}
+function celebrate(){burst(65);document.getElementById('finalMessage').textContent='A little shower of love, just for you. 💞';}
+function restart(){stopSong();found=0;opened.clear();document.getElementById('heartGrid').innerHTML='';document.getElementById('heartCount').textContent='Hearts found: 0 / 5';document.getElementById('heartMessage').textContent='Tap any heart-shaped mystery tile!';document.getElementById('heartNext').style.display='none';document.getElementById('letterNext').style.display='none';document.querySelectorAll('.note').forEach((n,i)=>n.innerHTML=`<small>NOTE 0${i+1} · TAP TO OPEN</small>${['💌','🌷','✨','🦋'][i]}`);document.getElementById('noteProgress').textContent='0 of 4 notes opened';noBtn.style.position='relative';noBtn.style.left='';noBtn.style.top='';document.getElementById('hint').textContent='Choose carefully… the little “No” is feeling shy 😌';go(1);}
+setInterval(()=>{if(Math.random()>.45)burst(1)},2100);
+</script>
+</body>
+</html>
